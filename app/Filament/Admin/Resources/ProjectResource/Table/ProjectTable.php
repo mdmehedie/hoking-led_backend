@@ -31,14 +31,6 @@ class ProjectTable
                     ->label(__('Featured'))
                     ->boolean()
                     ->sortable(),
-                IconColumn::make('is_popular')
-                    ->label(__('Popular'))
-                    ->boolean()
-                    ->sortable(),
-                IconColumn::make('is_successful')
-                    ->label(__('Successful'))
-                    ->boolean()
-                    ->sortable(),
             ])
             ->filters([
                 SelectFilter::make('status')
@@ -49,10 +41,6 @@ class ProjectTable
                     ]),
                 TernaryFilter::make('is_featured')
                     ->label(__('Featured')),
-                TernaryFilter::make('is_popular')
-                    ->label(__('Popular')),
-                TernaryFilter::make('is_successful')
-                    ->label(__('Successful')),
             ])
             ->actions([
                 EditAction::make(),

@@ -27,11 +27,9 @@ class ProjectResource extends Resource
 
     protected static ?int $navigationSort = 0;
 
-    protected static bool $shouldRegisterNavigation = false;
-
     public static function canViewAny(): bool
     {
-        return false;
+        return auth()->user()->can('view project');
     }
 
     public static function getNavigationGroup(): ?string
